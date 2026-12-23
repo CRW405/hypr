@@ -9,6 +9,10 @@ import "../../theme" as Theme
 Rectangle {
     id: root
 
+    NotificationMessage {
+        id: messageFormatter
+    }
+
     property var notifServer: null
     readonly property bool hovered: hoverHandler.hovered
     readonly property int popupPadding: Theme.Theme.gap
@@ -103,6 +107,7 @@ Rectangle {
                     required property var modelData
                     required property int index
                     property bool expanded: false
+                    readonly property string formattedBody: messageFormatter.formatBody(modelData.body, modelData.urgency)
                     readonly property color urgencyColor: modelData.urgency === NotificationUrgency.Critical ? Theme.Theme.warn : modelData.urgency === NotificationUrgency.Low ? Theme.Theme.muted : Theme.Theme.accent
                     readonly property string category: modelData.hints && modelData.hints.category ? modelData.hints.category : ""
                     readonly property string metadataText: {
@@ -113,7 +118,7 @@ Rectangle {
                         if (modelData.resident) details.push("Resident")
                         return details.join(" | ")
                     }
-                    readonly property bool canExpand: summaryText.truncated || bodyText.truncated || modelData.image !== "" || modelData.actions.length > 0 || modelData.hasInlineReply || metadataText.length > 0
+                    readonly property bool canExpand: summaryText.truncated || bodyText.truncated || bodyMetrics.advanceWidth > bodyText.width || modelData.image !== "" || modelData.actions.length > 0 || modelData.hasInlineReply || metadataText.length > 0
                     readonly property bool canToggleExpansion: expanded || canExpand
 
                     function sendReply() {
@@ -189,7 +194,7 @@ Rectangle {
                                     anchors.left: parent.left
                                     anchors.right: parent.right
                                     anchors.top: parent.top
-                                    text: notifRow.modelData.summary
+                                    text: messageFormatter.formatSummary(notifRow.modelData.summary, notifRow.modelData.urgency)
                                     textColor: Theme.Theme.fg
                                     wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                                     maximumLineCount: notifRow.expanded ? -1 : 1
@@ -219,13 +224,20 @@ Rectangle {
                                 implicitHeight: bodyText.implicitHeight
                                 clip: true
 
+                                TextMetrics {
+                                    id: bodyMetrics
+
+                                    font: bodyText.font
+                                    text: notifRow.formattedBody
+                                }
+
                                 StyledText {
                                     id: bodyText
 
                                     anchors.left: parent.left
                                     anchors.right: parent.right
                                     anchors.top: parent.top
-                                    text: notifRow.modelData.body
+                                    text: notifRow.formattedBody
                                     textColor: Theme.Theme.muted
                                     textFormat: Text.RichText
                                     wrapMode: Text.WrapAtWordBoundaryOrAnywhere

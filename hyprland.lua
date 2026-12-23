@@ -269,7 +269,7 @@ hl.bind(Mod .. " + ALT + S", function()
 	hl.workspace_rule({ workspace = tostring(ws.id), layout = nextLayout })
 
 	hl.notification.create({
-		text = "Workspace " .. tostring(ws.id) .. ": " .. nextLayout,
+		text = '(^W^)-o <("Workspace ' .. tostring(ws.id) .. ": " .. nextLayout .. '!")',
 		duration = 1500,
 		icon = "info",
 	})
@@ -382,6 +382,12 @@ hl.bind(Mod .. " + P", hl.dsp.exec_cmd("playerctl play-pause"))
 -- ============================================================
 -- Window Rules
 -- ============================================================
+
+hl.window_rule({
+	name = "inhibit-idle-fullscreen",
+	match = { class = ".*" },
+	idle_inhibit = "fullscreen",
+})
 
 local suppressMaximizeRule = hl.window_rule({
 	name = "suppress-maximize-events",

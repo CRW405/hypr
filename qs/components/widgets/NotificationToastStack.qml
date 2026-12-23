@@ -7,6 +7,10 @@ import "../../theme" as Theme
 ColumnLayout {
     id: root
 
+    NotificationMessage {
+        id: messageFormatter
+    }
+
     property int autoHideMs: 5000
     readonly property int count: toasts.count
 
@@ -66,7 +70,7 @@ ColumnLayout {
 
                 StyledText {
                     Layout.fillWidth: true
-                    text: toastCard.summary
+                    text: messageFormatter.formatSummary(toastCard.summary, toastCard.urgency)
                     textColor: Theme.Theme.fg
                     maximumLineCount: 1
                     elide: Text.ElideRight
@@ -74,8 +78,9 @@ ColumnLayout {
 
                 StyledText {
                     Layout.fillWidth: true
-                    text: toastCard.body
+                    text: messageFormatter.formatBody(toastCard.body, toastCard.urgency)
                     textColor: Theme.Theme.muted
+                    textFormat: Text.RichText
                     wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                     maximumLineCount: 4
                     elide: Text.ElideRight

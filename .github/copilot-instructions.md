@@ -49,3 +49,4 @@ A zero exit while using `timeout` means the QML process remained running until t
 - New reusable QML should follow the existing split: shared bar widgets under `qs/components/`, polling under `qs/pollers/`, theme values under `qs/theme/`, and overview-only state/modules under `qs/overview/`.
 - Scripts should be Bash with `set -euo pipefail`, resolve repository paths relative to `BASH_SOURCE[0]`, and use existing notification/error helpers when failures need user feedback.
 - Hyprland Lua uses `hl.*` APIs for configuration, bindings, events, window rules, workspace rules, and dispatch; use the Lua table style already used in `hyprland.lua`, not legacy Hyprland `.conf` syntax.
+- No emojis
